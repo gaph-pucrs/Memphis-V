@@ -201,6 +201,34 @@ run-4x4-alexnet-rows-fcsplit-minhop-v256:
 	@echo "VFLAGS = -mrvv-vector-bits=zvl" >> ./testcase_4x4_alexnet_fcsplit_v256/active_config.mk
 	@$(MAKE) _sim ACTIVE_TESTCASE=testcase_4x4_alexnet_fcsplit_v256 APP=alexnet_rows_fcsplit_v256_applications SCENARIO=alexnet_rows_fcsplit_minhop_v256_scenario
 
+# alexnet-rows-fcstream (alexnet-rows-fcsplit with fc6 streamed, pool5 row by row): same testcases and
+# mapping as alexnet-rows-fcsplit, own applications and scenarios
+run-4x4-alexnet-rows-fcstream-scalar:
+	@echo "[Setup] preparing isolated environment for testcase_4x4_alexnet_fcsplit_scalar..."
+	@echo "" > ./testcase_4x4_alexnet_fcsplit_scalar/active_config.mk
+	@$(MAKE) _sim ACTIVE_TESTCASE=testcase_4x4_alexnet_fcsplit_scalar APP=alexnet_rows_fcstream_scalar_applications SCENARIO=alexnet_rows_fcstream_scalar_scenario
+
+run-4x4-alexnet-rows-fcstream-v64:
+	@echo "[Setup] preparing isolated environment for testcase_4x4_alexnet_fcsplit_v64..."
+	@echo "VLEN = 64" > ./testcase_4x4_alexnet_fcsplit_v64/active_config.mk
+	@echo "ARCH = rv32imc_zicsr_zve32x_zvl64b" >> ./testcase_4x4_alexnet_fcsplit_v64/active_config.mk
+	@echo "VFLAGS = -mrvv-vector-bits=zvl" >> ./testcase_4x4_alexnet_fcsplit_v64/active_config.mk
+	@$(MAKE) _sim ACTIVE_TESTCASE=testcase_4x4_alexnet_fcsplit_v64 APP=alexnet_rows_fcstream_v64_applications SCENARIO=alexnet_rows_fcstream_v64_scenario
+
+run-4x4-alexnet-rows-fcstream-v128:
+	@echo "[Setup] preparing isolated environment for testcase_4x4_alexnet_fcsplit_v128..."
+	@echo "VLEN = 128" > ./testcase_4x4_alexnet_fcsplit_v128/active_config.mk
+	@echo "ARCH = rv32imc_zicsr_zve32x_zvl128b" >> ./testcase_4x4_alexnet_fcsplit_v128/active_config.mk
+	@echo "VFLAGS = -mrvv-vector-bits=zvl" >> ./testcase_4x4_alexnet_fcsplit_v128/active_config.mk
+	@$(MAKE) _sim ACTIVE_TESTCASE=testcase_4x4_alexnet_fcsplit_v128 APP=alexnet_rows_fcstream_v128_applications SCENARIO=alexnet_rows_fcstream_v128_scenario
+
+run-4x4-alexnet-rows-fcstream-v256:
+	@echo "[Setup] preparing isolated environment for testcase_4x4_alexnet_fcsplit_v256..."
+	@echo "VLEN = 256" > ./testcase_4x4_alexnet_fcsplit_v256/active_config.mk
+	@echo "ARCH = rv32imc_zicsr_zve32x_zvl256b" >> ./testcase_4x4_alexnet_fcsplit_v256/active_config.mk
+	@echo "VFLAGS = -mrvv-vector-bits=zvl" >> ./testcase_4x4_alexnet_fcsplit_v256/active_config.mk
+	@$(MAKE) _sim ACTIVE_TESTCASE=testcase_4x4_alexnet_fcsplit_v256 APP=alexnet_rows_fcstream_v256_applications SCENARIO=alexnet_rows_fcstream_v256_scenario
+
 _sim: _compile_app _deploy_scenario
 	@echo "[Simulation] starting $(ACTIVE_TESTCASE) testcase..."
 	@echo "[Simulation] deployed $(SCENARIO) scenario"
