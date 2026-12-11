@@ -40,7 +40,7 @@ kernels, `cnn_common_vector.h`; otherwise the scalar ones, `cnn_common_scalar.h`
 ## Generating the headers
 
 `params/` (weights) and `dataset/` (input image) are not tracked. Generate them with the
-`tools/alexnet-utils` submodule before building the app:
+[alexnet-utils](https://github.com/santosantonio1/alexnet-utils) scripts (`UTILS=<dir>`, default `../../../tools/alexnet-utils`) before building the app:
 
 ```
 cd Memphis-V/applications/alexnet
