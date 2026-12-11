@@ -19,7 +19,7 @@
 
 #include "mapper.h"
 
-#define MSG_FLITS 128
+#define MSG_FLITS 256
 
 int main()
 {
