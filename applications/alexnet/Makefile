@@ -1,4 +1,4 @@
-include ../../active_config.mk
+-include ../../active_config.mk  # in the testcase; absent in the source tree (make headers)
 
 include ../common/common.mk
 
